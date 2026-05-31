@@ -1,0 +1,2654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AltaCV - Professional CV Creator</title>
+    <style>
+      :root {
+        --primary: #007bff;
+        --bg: #f5f7fa;
+        --card-bg: #ffffff;
+        --text: #333333;
+        --text-light: #666666;
+        --border: #e0e0e0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .status-bar {
+        background: #000;
+        color: #fff;
+        padding: 8px 15px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+      }
+      .status-bar .logo {
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        color: #fff;
+      }
+      .status-bar .logo:hover {
+        opacity: 0.9;
+      }
+
+      .auth-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 30px);
+        padding: 20px;
+        background: var(--bg);
+      }
+      .auth-box {
+        background: var(--card-bg);
+        width: 100%;
+        max-width: 340px;
+        padding: 22px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      .auth-box h2 {
+        text-align: center;
+        margin-bottom: 8px;
+        font-size: 22px;
+      }
+      .auth-box p.sub {
+        text-align: center;
+        color: var(--text-light);
+        margin-bottom: 18px;
+        font-size: 14px;
+      }
+      .auth-box input {
+        width: 100%;
+        padding: 9px 11px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .auth-box input:focus {
+        border-color: var(--primary);
+        outline: none;
+      }
+      .password-wrap {
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .password-wrap input {
+        margin-bottom: 0;
+      }
+      .password-wrap span {
+        position: absolute;
+        right: 10px;
+        top: 9px;
+        cursor: pointer;
+        color: #888;
+        font-size: 14px;
+      }
+      .auth-box button.primary {
+        width: 100%;
+        padding: 10px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 14px;
+        cursor: pointer;
+        margin-top: 8px;
+        font-weight: 500;
+      }
+      .auth-links {
+        text-align: center;
+        margin: 10px 0;
+        font-size: 12px;
+        color: var(--text-light);
+      }
+      .auth-links a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .social-login {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .social-btn {
+        padding: 7px 14px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .auth-toggle {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+        color: var(--text-light);
+        cursor: pointer;
+      }
+      .auth-toggle span {
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .desktop-link {
+        text-align: center;
+        margin-top: 18px;
+        font-size: 12px;
+        color: #888;
+      }
+      .desktop-link a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      #app {
+        display: none;
+      }
+      .page {
+        padding: 18px 15px 85px 15px;
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+      .page.active {
+        display: block;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .page-header h2 {
+        font-size: 19px;
+      }
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: var(--text);
+      }
+
+      .card {
+        background: var(--card-bg);
+        padding: 14px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      .flex-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 15px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 8px;
+        font-size: 13px;
+        text-align: center;
+        text-decoration: none;
+      }
+      .btn.block {
+        width: 100%;
+        display: block;
+      }
+      .btn.secondary {
+        background: #6c757d;
+      }
+      .btn.outline {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-size: 14px;
+        background: #fff;
+      }
+      textarea {
+        min-height: 75px;
+        resize: vertical;
+      }
+
+      /* Templates Grid - Fixed 2-column layout on desktop */
+      .templates-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      @media (min-width: 768px) {
+        .templates-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 16px;
+        }
+      }
+      .template-card {
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .template-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .template-card.selected {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+      }
+      .template-preview {
+        height: 320px;
+        background: #fff;
+        padding: 12px;
+        font-size: 9px;
+        color: #333;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.4;
+      }
+      .template-info {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .template-info h3 {
+        font-size: 13px;
+        margin: 0;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        font-size: 9px;
+        border-radius: 4px;
+        background: #e9ecef;
+        font-weight: 500;
+      }
+      .badge.pro {
+        background: #fff3cd;
+        color: #856404;
+      }
+      .badge.free {
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-around;
+        padding: 8px 0;
+        z-index: 1000;
+      }
+      .nav-item {
+        text-align: center;
+        font-size: 10px;
+        color: #777;
+        cursor: pointer;
+        flex: 1;
+      }
+      .nav-item.active {
+        color: var(--primary);
+        font-weight: 600;
+      }
+      .nav-icon {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 1px;
+      }
+
+      .dash-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+      }
+      .dash-card {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        border: 1px solid var(--border);
+      }
+      .dash-card:hover {
+        background: #f8f9fa;
+      }
+      .dash-icon {
+        font-size: 24px;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .dash-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .dash-desc {
+        font-size: 11px;
+        color: #666;
+      }
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 15px;
+        background: #fff;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .avatar {
+        width: 45px;
+        height: 45px;
+        background: #e0e0e0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .profile-info h3 {
+        font-size: 16px;
+        margin-bottom: 2px;
+      }
+      .profile-info p {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 4px;
+      }
+      .usage-bar {
+        font-size: 11px;
+        background: #eee;
+        padding: 3px 8px;
+        border-radius: 10px;
+        display: inline-block;
+      }
+
+      .premium-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 15px;
+      }
+      @media (min-width: 768px) {
+        .premium-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .price-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        background: #fff;
+        position: relative;
+      }
+      .price-card.featured {
+        border: 2px solid var(--primary);
+      }
+      .price-card h3 {
+        font-size: 18px;
+        margin-bottom: 5px;
+      }
+      .price {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 10px 0;
+      }
+      .price-sub {
+        font-size: 12px;
+        color: var(--text-light);
+        margin-bottom: 15px;
+      }
+      .popular-tag {
+        position: absolute;
+        top: -10px;
+        right: 15px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 10px;
+        font-weight: bold;
+      }
+
+      .processing-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        flex-direction: column;
+      }
+      .spinner {
+        width: 38px;
+        height: 38px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      .cv-preview-container {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 25px;
+        margin-bottom: 20px;
+        min-height: 500px;
+        font-family: "Georgia", serif;
+      }
+      .cv-header {
+        text-align: center;
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+      }
+      .cv-name {
+        font-size: 26px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: #333;
+      }
+      .cv-title {
+        font-size: 15px;
+        color: #666;
+        margin-bottom: 10px;
+      }
+      .cv-contact {
+        font-size: 11px;
+        color: #555;
+      }
+      .cv-section {
+        margin-bottom: 18px;
+      }
+      .cv-section-title {
+        font-size: 14px;
+        font-weight: bold;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 4px;
+        margin-bottom: 8px;
+        color: #333;
+        text-transform: uppercase;
+      }
+      .cv-item {
+        margin-bottom: 10px;
+      }
+      .cv-item-title {
+        font-weight: bold;
+        font-size: 13px;
+      }
+      .cv-item-subtitle {
+        font-size: 12px;
+        color: #666;
+        font-style: italic;
+      }
+      .cv-item-desc {
+        font-size: 12px;
+        color: #555;
+        margin-top: 3px;
+      }
+      .cv-skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .cv-skill {
+        background: #f0f0f0;
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+      }
+
+      .step-ind {
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .step-ind:hover {
+        background: var(--primary) !important;
+        color: #fff !important;
+      }
+
+      .customize-toggle {
+        background: var(--primary);
+        color: #fff;
+        padding: 12px;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+      .customize-content {
+        display: none;
+      }
+      .customize-content.show {
+        display: block;
+      }
+
+      .ats-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0;
+      }
+      .ats-keyword {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .api-config {
+        background: #fff3cd;
+        border: 1px solid #ffc107;
+        padding: 10px;
+        border-radius: 6px;
+        margin: 10px 0;
+        font-size: 11px;
+      }
+      .api-config code {
+        background: #f8f9fa;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: monospace;
+      }
+    </style>
+  <!-- PDF generation library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </head>
+  <body>
+    <!-- FIXED: AltaCV logo is now clickable -->
+    <div class="status-bar">
+      <span class="logo" onclick="navigate('home')">AltaCV</span>
+      <span>📶</span>
+    </div>
+
+    <!-- Auth Section -->
+    <div id="auth-section" class="auth-wrapper">
+      <!-- Login Box -->
+      <div class="auth-box" id="login-box">
+        <h2>Log In</h2>
+        <p class="sub">Welcome! Create your professional CV</p>
+
+        <input type="email" placeholder="Email" id="login-email" />
+
+        <div class="password-wrap">
+          <input type="password" placeholder="Password" id="login-password" />
+          <span onclick="togglePwd('login-password')">👁</span>
+        </div>
+
+        <a
+          href="#"
+          style="
+            display: block;
+            text-align: right;
+            margin-bottom: 12px;
+            font-size: 12px;
+            color: var(--primary);
+          "
+          onclick="navigate('reset-password')"
+          >Forgot Password?</a
+        >
+
+        <button class="primary block" onclick="handleLogin()">Log In</button>
+
+        <div class="social-login">
+          <button class="social-btn" onclick="googleLogin()">
+            Continue with Google
+          </button>
+        </div>
+
+        <div class="auth-toggle" onclick="toggleAuth('signup')">Sign Up</div>
+
+        <div class="desktop-link">
+          🖥️ <a href="https://altacv.co.za">Visit altacv.co.za for desktop</a>
+        </div>
+      </div>
+
+      <!-- Signup Box (hidden by default) -->
+      <div class="auth-box hidden" id="signup-box">
+        <h2>Sign Up</h2>
+
+        <input type="text" placeholder="Full Name" id="signup-name" />
+        <input type="email" placeholder="Email" id="signup-email" />
+
+        <div class="password-wrap">
+          <input type="password" placeholder="Password" id="signup-password" />
+          <span onclick="togglePwd('signup-password')">👁</span>
+        </div>
+
+        <div class="password-wrap">
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            id="signup-confirm"
+          />
+          <span onclick="togglePwd('signup-confirm')">👁</span>
+        </div>
+
+        <button class="primary block" onclick="signUp()">
+          Create Account
+        </button>
+
+        <div class="auth-links">
+          By signing up, you agree to our <a href="#">Terms</a> and
+          <a href="#">Privacy Policy</a>
+        </div>
+
+        <div class="social-login">
+          <button class="social-btn" onclick="googleLogin()">
+            Continue with Google
+          </button>
+        </div>
+
+        <div class="auth-toggle" onclick="toggleAuth('login')">Log In</div>
+
+        <div class="desktop-link">
+          🖥️ <a href="https://altacv.co.za">Visit altacv.co.za for desktop</a>
+        </div>
+      </div>
+    </div>
+<div id="logout-message" style="display:none; text-align:center; padding:40px;">
+  <h2>👋 You have successfully logged out</h2>
+  <p>Thank you for using Altacv</p>
+  <p>Please go to login to continue</p>
+
+  <button class="btn" onclick="showAuth()">Go to Login</button>
+</div>
+    <!-- Main App -->
+    <div id="app">
+      <!-- Home Page -->
+      <div id="page-home" class="page active">
+        <div
+          class="profile-header"
+          onclick="navigate('account')"
+          style="cursor: pointer"
+        >
+          <div class="avatar" id="home-avatar">👤</div>
+          <div class="profile-info">
+            <h3 id="home-username">Welcome</h3>
+            <p id="home-email">Start creating your CV</p>
+            <span class="usage-bar" id="home-usage">0 / 1 CVs Generated</span>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card" onclick="navigate('pdf')">
+            <span class="dash-icon">📄</span>
+            <div class="dash-title">View PDF</div>
+            <div class="dash-desc">Open and read PDFs</div>
+          </div>
+          <div class="dash-card" onclick="navigate('docx')">
+            <span class="dash-icon">📝</span>
+            <div class="dash-title">View DOCX</div>
+            <div class="dash-desc">Open Word docs</div>
+          </div>
+          <div class="dash-card" onclick="navigate('builder')">
+            <span class="dash-icon">👤</span>
+            <div class="dash-title">Create CV</div>
+            <div class="dash-desc">Build professional CV</div>
+          </div>
+          <div class="dash-card" onclick="navigate('ai')">
+            <span class="dash-icon">🤖</span>
+            <div class="dash-title">Optimise CV AI</div>
+            <div class="dash-desc">AI-powered summary</div>
+          </div>
+          <div class="dash-card" onclick="navigate('templates')">
+            <span class="dash-icon">📋</span>
+            <div class="dash-title">Templates</div>
+            <div class="dash-desc">10 professional designs</div>
+          </div>
+         <div class="dash-card" onclick="navigate('documents')">
+  <span class="dash-icon">📁</span>
+  <div class="dash-title">My Documents</div>
+  <div class="dash-desc">Saved PDFs & CVs</div>
+</div>
+        </div>
+      </div>
+
+      <!-- Account Page -->
+      <div id="page-account" class="page">
+        <div class="page-header">
+          <h2>My Account</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <div class="card" style="text-align: center; padding: 20px">
+          <div
+            class="avatar"
+            style="
+              width: 70px;
+              height: 70px;
+              font-size: 24px;
+              margin: 0 auto 15px;
+              cursor: pointer;
+            "
+            id="account-avatar"
+            onclick="document.getElementById('profile-photo-upload').click()"
+          >
+            👤
+            <input
+              type="file"
+              id="profile-photo-upload"
+              accept="image/*"
+              style="display: none"
+              onchange="handleProfilePhotoUpload(event)"
+            />
+          </div>
+          <h3 style="margin-bottom: 5px" id="account-username">User Account</h3>
+          <input
+            type="text"
+            id="edit-username"
+            value=""
+            style="
+              width: 100%;
+              max-width: 200px;
+              margin: 0 auto 10px;
+              display: none;
+              text-align: center;
+            "
+          />
+          <button
+            class="btn outline"
+            id="edit-username-btn"
+            onclick="toggleEditUsername()"
+            style="margin-bottom: 10px"
+          >
+            ✏️ Edit Name
+          </button>
+          <p
+            style="color: var(--text-light); margin-bottom: 15px"
+            id="account-email"
+          >
+            user@example.com
+          </p>
+          <div
+            style="
+              background: #e8f5e9;
+              color: #2e7d32;
+              padding: 5px 10px;
+              border-radius: 5px;
+              display: inline-block;
+              font-size: 12px;
+              font-weight: bold;
+            "
+            id="account-plan"
+          >
+            Plan: Free
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="margin-bottom: 10px">📊 Subscription Details</h4>
+          <p style="font-size: 13px; margin-bottom: 5px">
+            CVs Generated: <span id="cvs-generated">0</span>
+          </p>
+          <p style="font-size: 13px; margin-bottom: 5px">
+            CVs Remaining: <span id="cvs-remaining">1</span>
+          </p>
+          <p style="font-size: 13px">
+            Usage: <span id="cvs-usage">0 / 1</span> CVs
+          </p>
+        </div>
+        <button class="btn block" onclick="navigate('premium')">
+          Upgrade Plan
+        </button>
+       <button onclick="window.logout()">Logout</button>
+      </div>
+
+      <!-- Password Reset Page -->
+      <div id="page-reset-password" class="page">
+        <div class="page-header">
+          <h2>Reset Password</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <div class="card" style="padding: 20px; text-align: center">
+          <p style="margin-bottom: 15px; color: var(--text-light)">
+            Enter your email address and we'll send you a link to reset your
+            password.
+          </p>
+          <input
+            type="email"
+            id="reset-email"
+            placeholder="your@email.com"
+            style="margin-bottom: 15px"
+          />
+          <button class="btn block" onclick="sendPasswordReset()">
+            Send Reset Link
+          </button>
+          <p
+            id="reset-message"
+            style="
+              margin-top: 15px;
+              font-size: 13px;
+              color: var(--text-light);
+            "
+          ></p>
+        </div>
+      </div>
+
+      <!-- CV Builder Page -->
+      <div id="page-builder" class="page">
+        <div class="page-header">
+          <h2>CV Builder</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 6px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+          "
+        >
+          <span class="step-ind active" data-step="1" onclick="goToStep(1)"
+            >1 Personal</span
+          >
+          <span class="step-ind" data-step="2" onclick="goToStep(2)"
+            >2 Education</span
+          >
+          <span class="step-ind" data-step="3" onclick="goToStep(3)"
+            >3 Experience</span
+          >
+          <span class="step-ind" data-step="4" onclick="goToStep(4)"
+            >4 Skills</span
+          >
+          <span class="step-ind" data-step="5" onclick="goToStep(5)"
+            >5 Summary</span
+          >
+        </div>
+        <style>
+          .step-ind {
+            flex: 0 0 auto;
+            padding: 5px 9px;
+            background: #eee;
+            border-radius: 16px;
+            font-size: 11px;
+            white-space: nowrap;
+          }
+          .step-ind.active {
+            background: var(--primary);
+            color: #fff;
+          }
+        </style>
+        <div id="step-1" class="builder-step">
+          <input
+            type="text"
+            placeholder="Full Name"
+            id="input-name"
+            oninput="updatePreviewLive()"
+          />
+          <input
+            type="text"
+            placeholder="Job Title"
+            id="input-title"
+            oninput="updatePreviewLive()"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            id="input-email"
+            oninput="updatePreviewLive()"
+          />
+          <input
+            type="text"
+            placeholder="Phone"
+            id="input-phone"
+            oninput="updatePreviewLive()"
+          />
+          <input
+            type="text"
+            placeholder="Location"
+            id="input-location"
+            oninput="updatePreviewLive()"
+          />
+          <button class="btn block" onclick="nextStep(2)">Next</button>
+        </div>
+        <div id="step-2" class="builder-step hidden">
+          <div class="card">
+            <div class="flex-between">
+              <h4>Education</h4>
+              <span style="cursor: pointer; color: #dc3545">✕</span>
+            </div>
+            <input type="text" placeholder="Degree" /><input
+              type="text"
+              placeholder="Institution"
+            /><input type="text" placeholder="Year" />
+          </div>
+          <button class="btn block secondary">+ Add Education</button>
+          <button class="btn block" onclick="nextStep(3)">Next</button>
+          <button class="btn block outline" onclick="nextStep(1)">Back</button>
+        </div>
+        <div id="step-3" class="builder-step hidden">
+          <div class="card">
+            <div class="flex-between">
+              <h4>Experience</h4>
+              <span style="cursor: pointer; color: #dc3545">✕</span>
+            </div>
+            <input type="text" placeholder="Job Title" /><input
+              type="text"
+              placeholder="Company"
+            /><input type="text" placeholder="Duration" /><textarea
+              placeholder="Description"
+            ></textarea>
+          </div>
+          <button class="btn block secondary">+ Add Experience</button>
+          <button class="btn block" onclick="nextStep(4)">Next</button>
+          <button class="btn block outline" onclick="nextStep(2)">Back</button>
+        </div>
+        <div id="step-4" class="builder-step hidden">
+          <textarea
+            placeholder="Skills (comma separated)"
+            oninput="updatePreviewLive()"
+          ></textarea>
+          <textarea placeholder="Languages"></textarea>
+          <button class="btn block" onclick="nextStep(5)">Next</button>
+          <button class="btn block outline" onclick="nextStep(3)">Back</button>
+        </div>
+        <div id="step-5" class="builder-step hidden">
+          <textarea
+            placeholder="Professional Summary"
+            oninput="updatePreviewLive()"
+          ></textarea>
+          <button class="btn block" onclick="navigate('preview')">
+            Preview CV
+          </button>
+          <button class="btn block secondary" onclick="navigate('templates')">
+            📋 Choose Template
+          </button>
+          <button class="btn block outline" onclick="nextStep(1)">
+            🔄 Back to Personal Info
+          </button>
+        </div>
+      </div>
+
+      <!-- Templates Page -->
+      <div id="page-templates" class="page">
+        <div class="page-header">
+          <h2>CV Templates</h2>
+          <button class="back-btn" onclick="navigate('builder')">←</button>
+        </div>
+        <p
+          style="margin-bottom: 12px; color: var(--text-light); font-size: 13px"
+        >
+          15 PROFESSIONAL TEMPLATES<br />Choose your design
+        </p>
+        <div class="templates-grid" id="templates-container"></div>
+        <button
+          class="btn block"
+          style="margin-top: 18px"
+          onclick="confirmTemplate()"
+        >
+          Use Selected Template
+        </button>
+      </div>
+
+      <!-- PDF Viewer - FIXED -->
+      <div id="page-pdf" class="page">
+        <div class="page-header">
+          <h2>PDF Viewer</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 20px">
+          <div style="font-size: 45px; margin-bottom: 12px; color: #ccc">
+            📄
+          </div>
+          <p style="margin-bottom: 5px; font-weight: 500">No PDF Loaded</p>
+          <p style="color: var(--text-light); font-size: 13px">
+            Upload a PDF file from your device
+          </p>
+          <button
+            class="btn"
+            style="margin-top: 18px"
+            onclick="document.getElementById('pdf-upload').click()"
+          >
+            Upload PDF
+          </button>
+          <input
+            type="file"
+            id="pdf-upload"
+            accept=".pdf"
+            style="display: none"
+            onchange="handleFileUpload(event, 'pdf')"
+          />
+          <!-- Single pdf-list container -->
+          <div id="pdf-list" style="margin-top: 20px; text-align: left;"></div>
+        </div>
+      </div>
+
+      <!-- DOCX Viewer - FIXED -->
+      <div id="page-docx" class="page">
+        <div class="page-header">
+          <h2>DOCX Viewer</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <div class="card" style="text-align: center; padding: 40px 20px">
+          <div style="font-size: 45px; margin-bottom: 12px; color: #ccc">
+            📝
+          </div>
+          <p style="margin-bottom: 5px; font-weight: 500">No DOCX Loaded</p>
+          <p style="color: var(--text-light); font-size: 13px">
+            Upload a Word document from your device
+          </p>
+          <button
+            class="btn"
+            style="margin-top: 18px"
+            onclick="document.getElementById('docx-upload').click()"
+          >
+            Upload DOCX
+          </button>
+          <input
+            type="file"
+            id="docx-upload"
+            accept=".docx"
+            style="display: none"
+            onchange="handleFileUpload(event, 'docx')"
+          />
+          <!-- Added docx-list container -->
+          <div id="docx-list" style="margin-top: 20px; text-align: left;"></div>
+        </div>
+      </div>
+
+      <!-- My Documents Page -->
+     <div id="page-documents" class="page">
+  <div class="page-header">
+    <h2>My Documents</h2>
+    <button class="back-btn" onclick="navigate('home')">←</button>
+  </div>
+
+  <!-- Tabs -->
+  <div style="display:flex; gap:10px; margin-bottom:15px;">
+    <button class="btn" onclick="loadDocuments('all')">All</button>
+    <button class="btn" onclick="loadDocuments('pdf')">PDF</button>
+    <button class="btn" onclick="loadDocuments('docx')">DOCX</button>
+  </div>
+
+  <!-- File list -->
+  <div id="docs-list"></div>
+</div>
+      <!-- Preview CV Page -->
+      <div id="page-preview" class="page">
+        <div class="page-header">
+          <h2>Preview CV</h2>
+          <button class="back-btn" onclick="navigate('builder')">←</button>
+        </div>
+        <div class="customize-toggle" onclick="toggleCustomize()">
+          🎨 Customize CV (Tap to Open)
+        </div>
+        <div class="customize-content card" id="customize-section">
+          <h4 style="margin-bottom: 8px">🎨 Customize CV</h4>
+          <select id="font-select" onchange="updatePreviewStyle()">
+            <option>Arial</option>
+            <option>Georgia</option>
+            <option>Courier</option>
+          </select>
+          <label style="font-size: 12px; color: #666">Text Color</label>
+          <input
+            type="color"
+            value="#000000"
+            id="text-color"
+            style="width: 100%; height: 38px; padding: 2px; margin-bottom: 8px"
+            onchange="updatePreviewStyle()"
+          />
+          <label style="font-size: 12px; color: #666">Background Color</label>
+          <input
+            type="color"
+            value="#ffffff"
+            id="bg-color"
+            style="width: 100%; height: 38px; padding: 2px; margin-bottom: 12px"
+            onchange="updatePreviewStyle()"
+          />
+          <div
+            style="
+              text-align: center;
+              margin: 12px 0;
+              padding: 22px;
+              border: 2px dashed #ccc;
+              border-radius: 6px;
+              cursor: pointer;
+              background: #fafafa;
+            "
+            onclick="document.getElementById('photo-upload').click()"
+          >
+            📷 Click to upload photo<input
+              type="file"
+              id="photo-upload"
+              accept="image/*"
+              style="display: none"
+              onchange="handlePhotoUpload(event)"
+            />
+          </div>
+        </div>
+        <div class="cv-preview-container" id="cv-preview">
+          <div class="cv-header">
+            <div class="cv-name" id="preview-name">YOUR NAME</div>
+            <div class="cv-title" id="preview-title">YOUR TITLE</div>
+            <div class="cv-contact">
+              📞 +27 82 123 4567 | 📧 your@email.com | 📍 Your Location
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">Professional Summary</div>
+            <div class="cv-item-desc" id="preview-summary">
+              Your professional summary will appear here...
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">Experience</div>
+            <div class="cv-item">
+              <div class="cv-item-title">Job Title</div>
+              <div class="cv-item-subtitle">Company Name | Duration</div>
+              <div class="cv-item-desc">
+                Job description and achievements...
+              </div>
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">Education</div>
+            <div class="cv-item">
+              <div class="cv-item-title">Degree Name</div>
+              <div class="cv-item-subtitle">Institution | Year</div>
+            </div>
+          </div>
+          <div class="cv-section">
+            <div class="cv-section-title">Skills</div>
+            <div class="cv-skills" id="preview-skills">
+              <span class="cv-skill">Skill 1</span
+              ><span class="cv-skill">Skill 2</span
+              ><span class="cv-skill">Skill 3</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn block" onclick="navigate('ai')">
+          📊 Optimize Summary with AI
+        </button>
+        <button class="btn block secondary" onclick="navigate('templates')">
+          📋 Change Template
+        </button>
+        <button class="btn block" onclick="downloadCV('pdf')">
+          📄 Download PDF
+        </button>
+        <button class="btn block" onclick="downloadCV('docx')">
+          📝 Download DOCX
+        </button>
+        <button class="btn block outline" onclick="navigate('builder')">
+          Edit CV
+        </button>
+      </div>
+
+      <!-- AI Optimizer Page -->
+      <div id="page-ai" class="page">
+        <div class="page-header">
+          <h2>🤖 AI CV Optimizer</h2>
+          <button class="back-btn" onclick="navigate('preview')">←</button>
+        </div>
+        <div class="api-config">
+          🔑 <strong>API Setup:</strong> Add your OpenAI API key in the
+          JavaScript config:<br /><code
+            >const OPENAI_API_KEY = "sk-your-key-here";</code
+          >
+        </div>
+        <textarea
+          placeholder="📋 Paste Job Description"
+          rows="4"
+          id="ai-job-desc"
+        ></textarea>
+        <textarea
+          placeholder="📝 Your Current Summary"
+          rows="4"
+          id="ai-current-summary"
+        ></textarea>
+        <button
+          class="btn block"
+          id="optimize-btn"
+          onclick="runAIOptimization()"
+        >
+          ✨ Optimize My CV
+        </button>
+        <button
+          class="btn block secondary"
+          style="margin-top: 6px"
+          onclick="clearAI()"
+        >
+          🗑️ Clear Request
+        </button>
+        <div id="ai-output" class="card hidden" style="margin-top: 18px">
+          <p id="ai-status">AI is analyzing...</p>
+          <div id="ai-result" class="hidden">
+            <h4>✨ Optimised Summary</h4>
+            <textarea rows="4" id="ai-optimized-text" style="width:100%;font-size:11px;padding:8px;border:1px solid #ddd;border-radius:6px"></textarea>
+            <button class="btn outline" onclick="editAISummary()">✏️ Edit Summary</button>
+
+            <!-- ATS Score -->
+            <div style="margin:12px 0;padding:10px;background:#f8f9fa;border-radius:8px;border:1px solid #eee">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span style="font-weight:bold;font-size:11px">📊 ATS Match Score</span>
+                <strong style="font-size:18px" id="ai-ats-score">--</strong>
+              </div>
+              <div style="font-size:10px;color:#666;margin-bottom:8px">🔑 Keyword Analysis:</div>
+              <div id="ai-keywords"></div>
+            </div>
+
+            <!-- Improvement Tips -->
+            <div style="margin:10px 0">
+              <div style="font-size:10px;font-weight:bold;color:#2c3e50;margin-bottom:6px">📋 How to Improve Your CV:</div>
+              <div id="ai-improvements"></div>
+            </div>
+
+            <!-- Skills to Add -->
+            <div style="margin:10px 0" id="ai-skills-to-add"></div>
+
+            <button class="btn block" onclick="applyAISummary()">✅ Apply Optimised Summary to CV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium Plans -->
+      <div id="page-premium" class="page">
+        <div class="page-header">
+          <h2>Premium Plans</h2>
+          <button class="back-btn" onclick="navigate('home')">←</button>
+        </div>
+        <p
+          style="
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+            text-align: center;
+          "
+        >
+          Go Premium<br />Unlock all features and templates
+        </p>
+        <ul
+          style="
+            margin-bottom: 16px;
+            padding-left: 18px;
+            font-size: 13px;
+            color: #444;
+            line-height: 1.7;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+          "
+        >
+          <li>✓ All 15 Professional Templates</li>
+          <li>✓ AI CV Optimization</li>
+          <li>✓ Download PDF & DOCX</li>
+          <li>✓ Priority Support</li>
+        </ul>
+        <div class="premium-grid">
+          <div class="price-card">
+            <h3>Free</h3>
+            <p class="price">R0</p>
+            <p class="price-sub">1 CV</p>
+            <button class="btn block secondary">Current Plan</button>
+          </div>
+          <div class="price-card">
+            <h3>Single</h3>
+            <p class="price">R12</p>
+            <p class="price-sub">1 CV</p>
+            <button class="btn block secondary" onclick="upgradePlan('single')">
+              Continue to Payment
+            </button>
+          </div>
+          <div class="price-card">
+            <h3>CV Pack</h3>
+            <p class="price">R29</p>
+            <p class="price-sub">10 CVs</p>
+            <button class="btn block secondary" onclick="upgradePlan('pack')">
+              Continue to Payment
+            </button>
+          </div>
+          <div class="price-card featured">
+            <span class="popular-tag">MOST POPULAR</span>
+            <h3>Unlimited</h3>
+            <p class="price">R89</p>
+            <p class="price-sub">Unlimited CVs</p>
+            <button class="btn block" onclick="upgradePlan('unlimited')">
+              Continue to Payment
+            </button>
+          </div>
+        </div>
+        <button
+          class="btn block outline"
+          style="margin-top: 15px"
+          onclick="navigate('home')"
+        >
+          Maybe Later
+        </button>
+      </div>
+
+      <!-- Processing Overlay & Bottom Nav -->
+      <div id="processing" class="processing-overlay hidden">
+        <div class="spinner"></div>
+        <p style="margin-top: 12px; font-weight: 500; font-size: 14px">
+          Processing...<br />Please wait
+        </p>
+      </div>
+      <nav class="bottom-nav">
+        <div class="nav-item active" onclick="navigate('home')">
+          <span class="nav-icon">🏠</span>Home
+        </div>
+        <div class="nav-item" onclick="navigate('builder')">
+          <span class="nav-icon">✏️</span>CV Builder
+        </div>
+        <div class="nav-item" onclick="navigate('documents')">
+          <span class="nav-icon">📄</span>Documents
+        </div>
+        <div class="nav-item" onclick="navigate('premium')">
+          <span class="nav-icon">👑</span>Premium
+        </div>
+      </nav>
+    </div>
+
+    <!-- Main App Logic (Non-module script for global functions) -->
+    <script>
+      // ============ API CONFIGURATION ============
+      const OPENAI_API_KEY = ""; // ← Paste your OpenAI key here
+      const OPENAI_API_URL = "https://api.openai.com/v1/chat/completions";
+
+      // ============ USER MANAGEMENT ============
+      let currentUser = null;
+      const CV_LIMITS = { free: 1, single: 1, pack: 10, unlimited: 9999 };
+      
+      function getUsers() {
+        return JSON.parse(localStorage.getItem("altacv_users")) || [];
+      }
+      function saveUsers(users) {
+        localStorage.setItem("altacv_users", JSON.stringify(users));
+      }
+      function getCurrentUser() {
+        const s = localStorage.getItem("altacv_current_user");
+        return s ? JSON.parse(s) : null;
+      }
+      // FIXED: Added missing setCurrentUser function
+      function setCurrentUser(u) {
+        if (u) localStorage.setItem("altacv_current_user", JSON.stringify(u));
+        else localStorage.removeItem("altacv_current_user");
+      }
+
+      // ============ AUTH ============
+      function toggleAuth(v) {
+        document.getElementById("login-box").classList.toggle("hidden", v !== "login");
+        document.getElementById("signup-box").classList.toggle("hidden", v !== "signup");
+      }
+      function togglePwd(id) {
+        const i = document.getElementById(id);
+        i.type = i.type === "password" ? "text" : "password";
+      }
+      function handleLogin() {
+        const e = document.getElementById("login-email").value.trim(),
+          p = document.getElementById("login-password").value;
+        if (!e || !p) { alert("Please enter email and password"); return; }
+        const u = getUsers().find((x) => x.email === e && x.password === p);
+        if (u) { currentUser = u; setCurrentUser(u); showApp(); updateUserInfo(); }
+        else { alert("Invalid email or password"); }
+      }
+      function handleSignup() {
+        const n = document.getElementById("signup-name").value.trim(),
+          e = document.getElementById("signup-email").value.trim(),
+          p = document.getElementById("signup-password").value,
+          c = document.getElementById("signup-confirm").value;
+        if (!n || !e || !p) { alert("Please fill in all fields"); return; }
+        if (p !== c) { alert("Passwords do not match"); return; }
+        const us = getUsers();
+        if (us.find((x) => x.email === e)) { alert("Email already registered"); return; }
+        const nu = { name: n, email: e, password: p, plan: "free", cvCount: 0, createdAt: new Date().toISOString() };
+        us.push(nu); saveUsers(us); currentUser = nu; setCurrentUser(nu); showApp(); updateUserInfo();
+      }
+      function socialLogin(p) { alert(`${p} login will be available soon!`); }
+      function forgotPassword() { navigate("reset-password"); }
+      function logout() {
+        currentUser = null; setCurrentUser(null);
+        document.getElementById("app").style.display = "none";
+        document.getElementById("auth-section").classList.remove("hidden");
+        navigate("home");
+      }
+
+      // ============ NAVIGATION ============
+      function navigate(pid) {
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        const t = document.getElementById("page-" + pid);
+        if (t) t.classList.add("active");
+        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
+        const m = { home: 0, builder: 1, documents: 2, premium: 3 };
+        if (m[pid] !== undefined) document.querySelectorAll(".nav-item")[m[pid]].classList.add("active");
+        window.scrollTo(0, 0);
+        
+        // Load files when navigating to PDF/DOCX pages
+        if (pid === 'pdf' && typeof loadUserFiles === 'function') loadUserFiles('pdf');
+        if (pid === 'docx' && typeof loadUserFiles === 'function') loadUserFiles('docx');
+        if (pid === 'documents' && typeof loadDocuments === 'function') {
+  loadDocuments('all');
+}
+      }
+      
+      function showApp() {
+        const pr = document.getElementById("processing");
+        pr.classList.remove("hidden");
+        setTimeout(() => {
+          pr.classList.add("hidden");
+          document.getElementById("auth-section").classList.add("hidden");
+          document.getElementById("app").style.display = "block";
+          updateUserInfo();
+          navigate("home");
+        }, 800);
+      }
+      
+      function updateUserInfo() {
+        if (!currentUser) return;
+        const init = currentUser.name.split(" ").map((n) => n[0]).join("").toUpperCase();
+        document.getElementById("home-username").textContent = currentUser.name;
+        document.getElementById("home-email").textContent = currentUser.email;
+        
+        if (currentUser.photoURL) {
+          document.getElementById("home-avatar").innerHTML = `<img src="${currentUser.photoURL}" alt="Profile">`;
+          document.getElementById("account-avatar").innerHTML = `<img src="${currentUser.photoURL}" alt="Profile">`;
+        } else {
+          document.getElementById("home-avatar").textContent = init || "👤";
+          document.getElementById("account-avatar").innerHTML = '👤<input type="file" id="profile-photo-upload" accept="image/*" style="display:none" onchange="handleProfilePhotoUpload(event)">';
+        }
+        
+        document.getElementById("account-username").textContent = currentUser.name;
+        document.getElementById("account-email").textContent = currentUser.email;
+        document.getElementById("edit-username").value = currentUser.name;
+        
+        const pn = { free: "Free", single: "Single", pack: "CV Pack", unlimited: "Unlimited" };
+        document.getElementById("account-plan").textContent = `Plan: ${pn[currentUser.plan] || "Free"}`;
+        
+        const lim = CV_LIMITS[currentUser.plan] || 1, cnt = currentUser.cvCount || 0, rem = Math.max(0, lim - cnt);
+        document.getElementById("home-usage").textContent = `${cnt} / ${lim} CVs Generated`;
+        document.getElementById("cvs-generated").textContent = cnt;
+        document.getElementById("cvs-remaining").textContent = rem;
+        document.getElementById("cvs-usage").textContent = `${cnt} / ${lim}`;
+      }
+
+      // ============ PROFILE EDIT ============
+      let isEditingUsername = false;
+      function toggleEditUsername() {
+        const input = document.getElementById("edit-username");
+        const btn = document.getElementById("edit-username-btn");
+        const display = document.getElementById("account-username");
+        if (!isEditingUsername) {
+          input.style.display = "inline-block"; display.style.display = "none";
+          btn.textContent = "💾 Save"; input.focus(); isEditingUsername = true;
+        } else {
+          const newName = input.value.trim();
+          if (newName && newName !== currentUser.name) {
+            currentUser.name = newName; setCurrentUser(currentUser);
+            const users = getUsers(); const idx = users.findIndex((u) => u.email === currentUser.email);
+            if (idx !== -1) { users[idx].name = newName; saveUsers(users); }
+            alert("Name updated!");
+          }
+          input.style.display = "none"; display.style.display = "block";
+          display.textContent = newName || currentUser.name;
+          btn.textContent = "✏️ Edit Name"; isEditingUsername = false; updateUserInfo();
+        }
+      }
+
+      function handleProfilePhotoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            currentUser.photoURL = e.target.result; setCurrentUser(currentUser);
+            const users = getUsers(); const idx = users.findIndex((u) => u.email === currentUser.email);
+            if (idx !== -1) { users[idx].photoURL = currentUser.photoURL; saveUsers(users); }
+            updateUserInfo(); alert("Profile photo updated!");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function sendPasswordReset() {
+        const email = document.getElementById("reset-email").value.trim();
+        if (!email) { alert("Please enter your email address"); return; }
+        const msg = document.getElementById("reset-message");
+        msg.style.color = "#28a745";
+        msg.textContent = `✓ If an account exists for ${email}, you will receive a password reset link shortly.`;
+        setTimeout(() => { msg.textContent = ""; document.getElementById("reset-email").value = ""; }, 5000);
+      }
+
+      // ============ CV BUILDER ============
+      function nextStep(s) { goToStep(s); }
+      function goToStep(s) {
+        document.querySelectorAll(".builder-step").forEach((x) => x.classList.add("hidden"));
+        document.getElementById("step-" + s).classList.remove("hidden");
+        document.querySelectorAll(".step-ind").forEach((i) => i.classList.toggle("active", parseInt(i.dataset.step) <= s));
+      }
+
+      // ============ LIVE PREVIEW ============
+      function updatePreviewLive() {
+        const n = document.getElementById("input-name").value || "YOUR NAME",
+          t = document.getElementById("input-title").value || "YOUR TITLE",
+          e = document.getElementById("input-email").value || "your@email.com",
+          ph = document.getElementById("input-phone").value || "+27 82 123 4567",
+          l = document.getElementById("input-location").value || "Your Location",
+          su = document.querySelector("#step-5 textarea").value || "Your professional summary will appear here...",
+          sk = document.querySelector("#step-4 textarea").value || "Skill 1, Skill 2, Skill 3";
+        document.getElementById("preview-name").textContent = n.toUpperCase();
+        document.getElementById("preview-title").textContent = t.toUpperCase();
+        document.querySelector(".cv-contact").innerHTML = `📞 ${ph} | 📧 ${e} | 📍 ${l}`;
+        document.getElementById("preview-summary").textContent = su;
+        const sc = document.getElementById("preview-skills"); sc.innerHTML = "";
+        sk.split(",").forEach((k) => {
+          if (k.trim()) { const sp = document.createElement("span"); sp.className = "cv-skill"; sp.textContent = k.trim(); sc.appendChild(sp); }
+        });
+      }
+
+      // ============ TEMPLATES ============
+      let selectedTemplate = null;
+      const templates = [
+        { id: 1,  name: "1. Classic Gold",        type: "free", preview: "<div style='display:flex;height:100%'><div style='width:35%;border-right:2px solid #d4af37;padding-right:8px'><div style='text-align:center;border-bottom:2px solid #d4af37;padding-bottom:5px;margin-bottom:8px'><b style='font-size:12px'>JOHN DOE</b><br><small>MARKETING MGR</small></div><b style='color:#d4af37;font-size:10px'>CONTACT</b><br><span style='font-size:9px'>📧 john@email.com<br>📍 Cape Town</span><br><b style='color:#d4af37;font-size:10px;margin-top:8px;display:block'>SKILLS</b><br><span style='font-size:9px'>Marketing • Strategy • Digital</span></div><div style='width:65%;padding-left:8px'><b style='font-size:10px'>SUMMARY</b><br><span style='font-size:9px'>Results-driven marketing manager with 5+ years experience...</span><br><b style='font-size:10px;margin-top:8px;display:block'>EXPERIENCE</b><br><span style='font-size:9px'><b>Marketing Manager</b><br>ABC Company | 2020-Present</span></div></div>" },
+        { id: 2,  name: "2. Modern Sidebar",      type: "free", preview: "<div style='display:flex;height:100%'><div style='width:40%;background:#2c3e50;color:#fff;padding:8px;font-size:9px'><b style='font-size:11px'>JOHN DOE</b><br><small style='color:#3498db'>SOFTWARE ENG</small><hr style='border-color:#3498db;margin:8px 0'><b style='color:#3498db'>CONTACT</b><br>📧 john@email.com<br>📍 Pretoria<br><b style='color:#3498db;margin-top:8px;display:block'>SKILLS</b><br>JavaScript • Python<br>React • Node.js</div><div style='width:60%;padding:8px;font-size:9px'><b>PROFILE</b><br>Passionate software engineer with 4+ years of experience building scalable web applications...</div></div>" },
+        { id: 3,  name: "3. Clean Entry Level",   type: "free", preview: "<div style='text-align:center;padding:8px;font-size:9px'><b style='font-size:12px'>JOHN DOE</b><br><small>RECENT GRADUATE</small><br>📍 Durban, SA<hr><div style='text-align:left'><b>SKILLS</b><br>Communication • MS Office • Problem Solving<br><b style='margin-top:6px;display:block'>ABOUT</b><br>Recent graduate seeking entry-level opportunities in business administration...</div></div>" },
+        { id: 4,  name: "4. Green Professional",  type: "pro",  preview: "<div style='border-top:3px solid #27ae60;padding:8px;font-size:9px'><div style='text-align:center;margin-bottom:8px'><b style='font-size:12px'>JOHN DOE</b><br><small style='color:#27ae60'>PROJECT MANAGER</small></div><b style='color:#27ae60'>SKILLS</b><br>Agile • Risk Management • Leadership<br><b style='color:#27ae60;margin-top:6px;display:block'>PROFILE</b><br>Certified project manager with 6+ years delivering complex initiatives on time...</div>" },
+        { id: 5,  name: "5. Minimal Modern",      type: "free", preview: "<div style='font-family:Arial;padding:8px;font-size:9px;text-align:center'><span style='letter-spacing:2px;font-size:11px'>JOHN DOE</span><br><small style='color:#999'>UX/UI DESIGNER</small><hr><div style='text-align:left'><b>ABOUT</b><br>Creative UX/UI designer passionate about creating intuitive digital experiences...</div></div>" },
+        { id: 6,  name: "6. ATS Friendly",        type: "free", preview: "<div style='font-family:Arial;padding:8px;font-size:9px'><div style='text-align:center;border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:8px'><b style='font-size:12px'>JOHN DOE</b><br>ADMIN ASSISTANT</div><b>SUMMARY</b><br>Detail-oriented administrative professional with 3+ years supporting executive teams...<br><b style='margin-top:6px;display:block'>EXPERIENCE</b><br>Admin Assistant | ABC Corp | 2021–Present</div>" },
+        { id: 7,  name: "7. Dark Tech",            type: "pro",  preview: "<div style='background:#1a1a2e;color:#fff;padding:8px;font-size:9px'><div style='text-align:center'><b style='color:#00d9ff;font-size:11px'>JOHN DOE</b><br><small>FULL STACK DEV</small><hr style='border-color:#00d9ff'></div><b style='color:#00d9ff'>SKILLS</b><br>JavaScript • TypeScript • React • AWS<br><b style='color:#00d9ff;margin-top:6px;display:block'>ABOUT</b><br>Full stack developer specializing in modern web technologies...</div>" },
+        { id: 8,  name: "8. Executive Pro",        type: "pro",  preview: "<div style='border-left:4px solid #3498db;padding-left:10px;font-size:9px'><b style='font-size:12px'>JOHN DOE</b><br><small style='color:#3498db'>OPERATIONS MGR</small><hr style='border-color:#3498db;margin:6px 0'><b style='color:#3498db'>KEY SKILLS</b><br>Operations • Process Improvement • Leadership<br><b style='color:#3498db;margin-top:6px;display:block'>PROFILE</b><br>Results-driven operations manager with 8+ years experience...</div>" },
+        { id: 9,  name: "9. Creative Gradient",   type: "pro",  preview: "<div style='background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:8px;font-size:9px'><div style='text-align:center'><b style='font-size:11px'>JOHN DOE</b><br>GRAPHIC DESIGNER</div><hr style='border-color:rgba(255,255,255,0.3)'><b>SKILLS</b><br>Photoshop • Illustrator • Figma • Branding<br><b style='margin-top:6px;display:block'>ABOUT</b><br>Creative designer with expertise in brand identity and visual communication...</div>" },
+        { id: 10, name: "10. Graduate Clean",      type: "free", preview: "<div style='font-family:Georgia;padding:8px;font-size:9px'><div style='text-align:center;border-bottom:1px solid #ddd;padding-bottom:8px;margin-bottom:8px'><b style='font-size:12px'>JOHN DOE</b><br><small>RECENT GRADUATE</small></div><b>PROFILE</b><br>Motivated recent graduate with strong analytical skills and passion for data-driven decision making...</div>" },
+        { id: 11, name: "11. Bold Red Corporate",  type: "pro",  preview: "<div style='font-family:Arial;font-size:9px'><div style='background:#c0392b;color:#fff;padding:10px;text-align:center'><b style='font-size:13px'>JOHN DOE</b><br><span style='font-size:9px;color:#fadbd8'>FINANCIAL ANALYST</span></div><div style='padding:8px'><b style='color:#c0392b'>SUMMARY</b><div style='height:1px;background:#c0392b;margin:3px 0 5px'></div>Experienced financial analyst with expertise in forecasting, budgeting, and data modelling...</div></div>" },
+        { id: 12, name: "12. Teal Two-Column",     type: "free", preview: "<div style='display:flex;height:100%;font-family:Arial;font-size:9px'><div style='width:38%;background:#0d7377;color:#fff;padding:8px'><b style='font-size:11px'>JOHN DOE</b><br><span style='color:#14a085;font-size:9px'>DATA ANALYST</span><br><br><b style='color:#14ffec'>SKILLS</b><br>SQL • Python • Power BI<br>Excel • Tableau<br><br><b style='color:#14ffec'>CONTACT</b><br>📍 JHB, SA</div><div style='width:62%;padding:8px'><b style='color:#0d7377'>PROFILE</b><div style='height:1px;background:#0d7377;margin:3px 0 5px'></div>Data analyst with 3+ years turning raw data into business insights...<br><br><b style='color:#0d7377'>EXPERIENCE</b><div style='height:1px;background:#0d7377;margin:3px 0 5px'></div>Data Analyst | XYZ Ltd | 2022–Present</div></div>" },
+        { id: 13, name: "13. Elegant Serif",       type: "free", preview: "<div style='font-family:Georgia;padding:10px;font-size:9px'><div style='border-bottom:3px double #333;padding-bottom:8px;margin-bottom:8px;text-align:center'><b style='font-size:14px;letter-spacing:1px'>JOHN DOE</b><br><i style='color:#666;font-size:9px'>Human Resources Manager</i><br><span style='font-size:8px;color:#888'>📞 082 000 0000 | 📧 john@email.com</span></div><b>CAREER SUMMARY</b><br><i>HR professional with 7 years building high-performing teams across financial services...</i></div>" },
+        { id: 14, name: "14. Orange Accent",       type: "pro",  preview: "<div style='font-family:Arial;font-size:9px;padding:8px'><div style='display:flex;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid #e67e22'><div><b style='font-size:13px;color:#2c3e50'>JOHN DOE</b><br><span style='color:#e67e22;font-size:9px'>SALES MANAGER</span><br><span style='font-size:8px;color:#888'>📍 Cape Town | 📧 john@email.com</span></div></div><b style='color:#e67e22'>KEY ACHIEVEMENTS</b><div style='height:1px;background:#e67e22;margin:3px 0 5px'></div>▸ Grew regional sales by 42% in 12 months<br>▸ Managed team of 15 across 3 provinces<br>▸ Awarded Top Performer 2023</div>" },
+        { id: 15, name: "15. Purple Creative",     type: "pro",  preview: "<div style='font-family:Arial;font-size:9px'><div style='background:#4a235a;color:#fff;padding:10px'><b style='font-size:12px'>JOHN DOE</b><br><span style='color:#d7bde2;font-size:9px'>CONTENT STRATEGIST</span></div><div style='padding:8px'><div style='display:flex;gap:6px;margin-bottom:6px'><span style='background:#f5eef8;color:#4a235a;padding:2px 6px;border-radius:10px;font-size:8px'>SEO</span><span style='background:#f5eef8;color:#4a235a;padding:2px 6px;border-radius:10px;font-size:8px'>Copywriting</span><span style='background:#f5eef8;color:#4a235a;padding:2px 6px;border-radius:10px;font-size:8px'>Analytics</span></div><b style='color:#4a235a'>ABOUT</b><br>Storyteller and strategist with a passion for content that converts...</div></div>" }
+      ];
+      
+      function renderTemplates() {
+        const c = document.getElementById("templates-container"); c.innerHTML = "";
+        templates.forEach((t) => {
+          const card = document.createElement("div");
+          card.className = "template-card" + (selectedTemplate === t.id ? " selected" : "");
+          card.onclick = () => selectTemplate(t.id);
+          card.innerHTML = `<div class="template-preview">${t.preview}</div><div class="template-info"><h3>${t.name}</h3><span class="badge ${t.type}">${t.type.toUpperCase()}</span></div>`;
+          c.appendChild(card);
+        });
+      }
+      function selectTemplate(id) { selectedTemplate = id; renderTemplates(); }
+      function confirmTemplate() {
+        if (!selectedTemplate) { alert("Please select a template first"); return; }
+        const t = templates.find((x) => x.id === selectedTemplate);
+        if (t.type === "pro" && currentUser?.plan === "free") { alert("This is a PRO template. Upgrade your plan to use it!"); navigate("premium"); return; }
+        applyTemplateToPreview(selectedTemplate); alert(`Template "${t.name}" applied to your CV!`); navigate("preview");
+      }
+      function applyTemplateToPreview(tid) {
+        const p = document.getElementById("cv-preview");
+        const name = document.getElementById("preview-name")?.textContent || "YOUR NAME";
+        const title = document.getElementById("preview-title")?.textContent || "YOUR TITLE";
+        const summary = document.getElementById("preview-summary")?.textContent || "Your professional summary will appear here...";
+
+        // Reset styles
+        p.removeAttribute("style");
+
+        const templates = {
+          1: `
+            <div style="display:flex;height:100%;font-family:Georgia,serif">
+              <div style="width:35%;border-right:2px solid #d4af37;padding:16px 12px 16px 16px">
+                <div style="text-align:center;border-bottom:2px solid #d4af37;padding-bottom:12px;margin-bottom:12px">
+                  <div style="font-size:15px;font-weight:bold;color:#222" id="preview-name">${name}</div>
+                  <div style="font-size:10px;color:#d4af37;margin-top:4px" id="preview-title">${title}</div>
+                </div>
+                <div style="font-size:10px;font-weight:bold;color:#d4af37;margin-bottom:4px">CONTACT</div>
+                <div style="font-size:9px;color:#444;line-height:1.6" id="preview-contact">📞 +27 82 000 0000<br>📧 your@email.com<br>📍 Johannesburg, SA</div>
+                <div style="font-size:10px;font-weight:bold;color:#d4af37;margin:10px 0 4px">SKILLS</div>
+                <div style="font-size:9px;color:#444" id="preview-skills">Skill 1 • Skill 2 • Skill 3</div>
+              </div>
+              <div style="width:65%;padding:16px">
+                <div style="font-size:10px;font-weight:bold;color:#222;border-bottom:1px solid #eee;margin-bottom:6px;padding-bottom:4px">PROFESSIONAL SUMMARY</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#222;border-bottom:1px solid #eee;margin-bottom:6px;padding-bottom:4px">EXPERIENCE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6">Job Title<br><span style="color:#999">Company | Duration</span></div>
+                <div style="font-size:10px;font-weight:bold;color:#222;border-bottom:1px solid #eee;margin:10px 0 6px;padding-bottom:4px">EDUCATION</div>
+                <div style="font-size:9px;color:#444">Degree Name<br><span style="color:#999">Institution | Year</span></div>
+              </div>
+            </div>`,
+
+          2: `
+            <div style="display:flex;height:100%;font-family:Arial,sans-serif">
+              <div style="width:38%;background:#2c3e50;color:#fff;padding:16px;box-sizing:border-box">
+                <div style="font-size:14px;font-weight:bold;margin-bottom:4px" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#3498db;margin-bottom:12px" id="preview-title">${title}</div>
+                <hr style="border-color:#3498db;margin-bottom:10px">
+                <div style="font-size:9px;font-weight:bold;color:#3498db;margin-bottom:4px">CONTACT</div>
+                <div style="font-size:9px;line-height:1.7" id="preview-contact">📧 your@email.com<br>📍 Johannesburg, SA</div>
+                <div style="font-size:9px;font-weight:bold;color:#3498db;margin:10px 0 4px">SKILLS</div>
+                <div style="font-size:9px;line-height:1.7" id="preview-skills">Skill 1<br>Skill 2<br>Skill 3</div>
+              </div>
+              <div style="width:62%;padding:16px;box-sizing:border-box">
+                <div style="font-size:10px;font-weight:bold;color:#2c3e50;margin-bottom:4px">PROFILE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#2c3e50;margin-bottom:4px">EXPERIENCE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px">Job Title<br><span style="color:#999">Company | Duration</span></div>
+                <div style="font-size:10px;font-weight:bold;color:#2c3e50;margin-bottom:4px">EDUCATION</div>
+                <div style="font-size:9px;color:#444">Degree Name<br><span style="color:#999">Institution | Year</span></div>
+              </div>
+            </div>`,
+
+          3: `
+            <div style="font-family:Arial,sans-serif;padding:16px">
+              <div style="text-align:center;border-bottom:1px solid #ddd;padding-bottom:12px;margin-bottom:12px">
+                <div style="font-size:16px;font-weight:bold;color:#222" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#777;margin-top:3px" id="preview-title">${title}</div>
+                <div style="font-size:9px;color:#999;margin-top:4px">📍 Johannesburg, SA &nbsp;|&nbsp; 📧 your@email.com</div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#444;margin-bottom:4px">ABOUT</div>
+              <div style="font-size:9px;color:#555;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#444;margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;color:#555;margin-bottom:10px" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              <div style="font-size:10px;font-weight:bold;color:#444;margin-bottom:4px">EDUCATION</div>
+              <div style="font-size:9px;color:#555">Degree Name &nbsp;|&nbsp; Institution &nbsp;|&nbsp; Year</div>
+            </div>`,
+
+          4: `
+            <div style="font-family:Arial,sans-serif;border-top:4px solid #27ae60;padding:16px">
+              <div style="text-align:center;margin-bottom:12px">
+                <div style="font-size:16px;font-weight:bold;color:#222" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#27ae60;margin-top:3px" id="preview-title">${title}</div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#27ae60;margin-bottom:4px">PROFESSIONAL SUMMARY</div>
+              <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px;border-left:2px solid #27ae60;padding-left:8px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#27ae60;margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;color:#444;margin-bottom:10px" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              <div style="font-size:10px;font-weight:bold;color:#27ae60;margin-bottom:4px">EXPERIENCE</div>
+              <div style="font-size:9px;color:#444;line-height:1.6">Job Title &nbsp;|&nbsp; Company &nbsp;|&nbsp; Duration</div>
+            </div>`,
+
+          5: `
+            <div style="font-family:Arial,sans-serif;padding:20px;text-align:center">
+              <div style="font-size:18px;letter-spacing:3px;color:#222;font-weight:300" id="preview-name">${name}</div>
+              <div style="font-size:9px;color:#999;letter-spacing:1px;margin-top:4px;margin-bottom:12px" id="preview-title">${title.toUpperCase()}</div>
+              <div style="height:1px;background:#eee;margin-bottom:12px"></div>
+              <div style="text-align:left">
+                <div style="font-size:10px;font-weight:bold;color:#555;margin-bottom:4px">ABOUT</div>
+                <div style="font-size:9px;color:#666;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#555;margin-bottom:4px">SKILLS</div>
+                <div style="font-size:9px;color:#666" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              </div>
+            </div>`,
+
+          6: `
+            <div style="font-family:Arial,sans-serif;padding:16px">
+              <div style="text-align:center;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:10px">
+                <div style="font-size:16px;font-weight:bold;color:#000" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#333;margin-top:3px" id="preview-title">${title}</div>
+                <div style="font-size:9px;color:#555;margin-top:4px">📞 +27 82 000 0000 &nbsp;|&nbsp; 📧 your@email.com &nbsp;|&nbsp; 📍 Johannesburg, SA</div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#000;margin-bottom:4px">SUMMARY</div>
+              <div style="font-size:9px;color:#333;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#000;margin-bottom:4px">EXPERIENCE</div>
+              <div style="font-size:9px;color:#333;line-height:1.6;margin-bottom:10px">Job Title<br><span style="color:#777">Company Name | Duration</span></div>
+              <div style="font-size:10px;font-weight:bold;color:#000;margin-bottom:4px">EDUCATION</div>
+              <div style="font-size:9px;color:#333">Degree &nbsp;|&nbsp; Institution &nbsp;|&nbsp; Year</div>
+            </div>`,
+
+          7: `
+            <div style="font-family:'Courier New',monospace;background:#1a1a2e;color:#fff;padding:16px;height:100%;box-sizing:border-box">
+              <div style="text-align:center;border-bottom:1px solid #00d9ff;padding-bottom:10px;margin-bottom:10px">
+                <div style="font-size:14px;font-weight:bold;color:#00d9ff" id="preview-name">${name}</div>
+                <div style="font-size:9px;color:#aaa;margin-top:3px" id="preview-title">${title}</div>
+              </div>
+              <div style="font-size:9px;color:#00d9ff;margin-bottom:4px">▶ SKILLS</div>
+              <div style="font-size:9px;color:#ccc;margin-bottom:10px" id="preview-skills">Skill 1 &nbsp;/&nbsp; Skill 2 &nbsp;/&nbsp; Skill 3</div>
+              <div style="font-size:9px;color:#00d9ff;margin-bottom:4px">▶ ABOUT</div>
+              <div style="font-size:9px;color:#ccc;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:9px;color:#00d9ff;margin-bottom:4px">▶ EXPERIENCE</div>
+              <div style="font-size:9px;color:#ccc;line-height:1.6">Job Title<br><span style="color:#888">Company | Duration</span></div>
+            </div>`,
+
+          8: `
+            <div style="font-family:Arial,sans-serif;border-left:5px solid #3498db;padding:16px">
+              <div style="margin-bottom:12px">
+                <div style="font-size:16px;font-weight:bold;color:#222" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#3498db;margin-top:3px" id="preview-title">${title}</div>
+                <div style="font-size:9px;color:#888;margin-top:4px">📞 +27 82 000 0000 &nbsp;|&nbsp; 📧 your@email.com</div>
+              </div>
+              <hr style="border:none;border-top:1px solid #3498db;margin-bottom:10px">
+              <div style="font-size:10px;font-weight:bold;color:#3498db;margin-bottom:4px">EXECUTIVE PROFILE</div>
+              <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#3498db;margin-bottom:4px">KEY SKILLS</div>
+              <div style="font-size:9px;color:#444;margin-bottom:10px" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              <div style="font-size:10px;font-weight:bold;color:#3498db;margin-bottom:4px">EXPERIENCE</div>
+              <div style="font-size:9px;color:#444">Job Title &nbsp;|&nbsp; Company &nbsp;|&nbsp; Duration</div>
+            </div>`,
+
+          9: `
+            <div style="font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:16px;height:100%;box-sizing:border-box">
+              <div style="text-align:center;border-bottom:1px solid rgba(255,255,255,0.3);padding-bottom:12px;margin-bottom:12px">
+                <div style="font-size:16px;font-weight:bold" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.8);margin-top:3px" id="preview-title">${title}</div>
+              </div>
+              <div style="font-size:9px;font-weight:bold;color:rgba(255,255,255,0.7);margin-bottom:4px">ABOUT</div>
+              <div style="font-size:9px;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:9px;font-weight:bold;color:rgba(255,255,255,0.7);margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;margin-bottom:10px" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              <div style="font-size:9px;font-weight:bold;color:rgba(255,255,255,0.7);margin-bottom:4px">EXPERIENCE</div>
+              <div style="font-size:9px">Job Title &nbsp;|&nbsp; Company &nbsp;|&nbsp; Duration</div>
+            </div>`,
+
+          10: `
+            <div style="font-family:Georgia,serif;padding:16px">
+              <div style="text-align:center;border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:12px">
+                <div style="font-size:16px;font-weight:bold;color:#333" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#888;font-style:italic;margin-top:3px" id="preview-title">${title}</div>
+                <div style="font-size:9px;color:#aaa;margin-top:4px">📧 your@email.com &nbsp;|&nbsp; 📍 Johannesburg, SA</div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#555;margin-bottom:4px">PROFILE</div>
+              <div style="font-size:9px;color:#555;line-height:1.6;margin-bottom:10px;font-style:italic" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#555;margin-bottom:4px">EDUCATION</div>
+              <div style="font-size:9px;color:#555;margin-bottom:10px">Degree Name &nbsp;|&nbsp; Institution &nbsp;|&nbsp; Year</div>
+              <div style="font-size:10px;font-weight:bold;color:#555;margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;color:#555" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+            </div>`,
+
+          11: `
+            <div style="font-family:Arial,sans-serif">
+              <div style="background:#c0392b;color:#fff;padding:16px;text-align:center">
+                <div style="font-size:17px;font-weight:bold;letter-spacing:1px" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#fadbd8;margin-top:3px" id="preview-title">${title}</div>
+                <div style="font-size:8px;color:#fadbd8;margin-top:5px">${[data.phone,data.email,data.location].filter(Boolean).join(' | ')}</div>
+              </div>
+              <div style="padding:14px">
+                <div style="font-size:10px;font-weight:bold;color:#c0392b;border-bottom:1px solid #c0392b;padding-bottom:3px;margin-bottom:6px">PROFESSIONAL SUMMARY</div>
+                <div style="font-size:9px;color:#333;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#c0392b;border-bottom:1px solid #c0392b;padding-bottom:3px;margin-bottom:6px">EXPERIENCE</div>
+                <div style="font-size:9px;color:#333;line-height:1.6;margin-bottom:10px">Job Title<br><span style="color:#999">Company | Duration</span></div>
+                <div style="font-size:10px;font-weight:bold;color:#c0392b;border-bottom:1px solid #c0392b;padding-bottom:3px;margin-bottom:6px">SKILLS</div>
+                <div style="font-size:9px;color:#333" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+              </div>
+            </div>`,
+
+          12: `
+            <div style="display:flex;height:100%;font-family:Arial,sans-serif">
+              <div style="width:38%;background:#0d7377;color:#fff;padding:14px;box-sizing:border-box">
+                <div style="font-size:13px;font-weight:bold;margin-bottom:3px" id="preview-name">${name}</div>
+                <div style="font-size:9px;color:#14ffec;margin-bottom:12px" id="preview-title">${title}</div>
+                <div style="font-size:9px;font-weight:bold;color:#14ffec;margin-bottom:4px">CONTACT</div>
+                <div style="font-size:8px;line-height:1.7;margin-bottom:10px">📧 ${data.email||'your@email.com'}<br>📍 ${data.location||'Johannesburg, SA'}</div>
+                <div style="font-size:9px;font-weight:bold;color:#14ffec;margin-bottom:4px">SKILLS</div>
+                <div style="font-size:8px;line-height:1.8" id="preview-skills">Skill 1<br>Skill 2<br>Skill 3</div>
+              </div>
+              <div style="width:62%;padding:14px;box-sizing:border-box">
+                <div style="font-size:10px;font-weight:bold;color:#0d7377;border-bottom:1px solid #0d7377;padding-bottom:3px;margin-bottom:6px">PROFILE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#0d7377;border-bottom:1px solid #0d7377;padding-bottom:3px;margin-bottom:6px">EXPERIENCE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px">Job Title<br><span style="color:#999">Company | Duration</span></div>
+                <div style="font-size:10px;font-weight:bold;color:#0d7377;border-bottom:1px solid #0d7377;padding-bottom:3px;margin-bottom:6px">EDUCATION</div>
+                <div style="font-size:9px;color:#444">Degree &nbsp;|&nbsp; Institution &nbsp;|&nbsp; Year</div>
+              </div>
+            </div>`,
+
+          13: `
+            <div style="font-family:Georgia,serif;padding:18px">
+              <div style="text-align:center;border-bottom:3px double #333;padding-bottom:12px;margin-bottom:12px">
+                <div style="font-size:18px;font-weight:bold;letter-spacing:2px;color:#222" id="preview-name">${name}</div>
+                <div style="font-size:10px;color:#666;font-style:italic;margin-top:4px" id="preview-title">${title}</div>
+                <div style="font-size:8px;color:#999;margin-top:5px">${[data.phone,data.email,data.location].filter(Boolean).join('   |   ')}</div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#333;margin-bottom:4px">CAREER SUMMARY</div>
+              <div style="font-size:9px;color:#444;line-height:1.7;font-style:italic;margin-bottom:12px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#333;margin-bottom:4px">EXPERIENCE</div>
+              <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:12px">Job Title<br><span style="color:#888">Company | Duration</span></div>
+              <div style="font-size:10px;font-weight:bold;color:#333;margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;color:#444" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+            </div>`,
+
+          14: `
+            <div style="font-family:Arial,sans-serif;padding:16px">
+              <div style="display:flex;align-items:flex-start;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid #e67e22">
+                <div>
+                  <div style="font-size:16px;font-weight:bold;color:#2c3e50" id="preview-name">${name}</div>
+                  <div style="font-size:10px;color:#e67e22;margin-top:2px" id="preview-title">${title}</div>
+                  <div style="font-size:8px;color:#888;margin-top:4px">${[data.phone,data.email,data.location].filter(Boolean).join(' | ')}</div>
+                </div>
+              </div>
+              <div style="font-size:10px;font-weight:bold;color:#e67e22;margin-bottom:4px">KEY ACHIEVEMENTS</div>
+              <div style="font-size:9px;color:#333;line-height:1.8;margin-bottom:10px">▸ Add your top achievement here<br>▸ Add measurable result with numbers<br>▸ Add award or recognition</div>
+              <div style="font-size:10px;font-weight:bold;color:#e67e22;margin-bottom:4px">PROFILE</div>
+              <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+              <div style="font-size:10px;font-weight:bold;color:#e67e22;margin-bottom:4px">SKILLS</div>
+              <div style="font-size:9px;color:#444" id="preview-skills">Skill 1 &nbsp;•&nbsp; Skill 2 &nbsp;•&nbsp; Skill 3</div>
+            </div>`,
+
+          15: `
+            <div style="font-family:Arial,sans-serif">
+              <div style="background:#4a235a;color:#fff;padding:14px">
+                <div style="font-size:15px;font-weight:bold" id="preview-name">${name}</div>
+                <div style="font-size:9px;color:#d7bde2;margin-top:3px" id="preview-title">${title}</div>
+                <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">
+                  <span style="background:rgba(255,255,255,0.15);padding:2px 8px;border-radius:10px;font-size:8px" id="preview-skills">Skill 1</span>
+                </div>
+              </div>
+              <div style="padding:14px">
+                <div style="font-size:10px;font-weight:bold;color:#4a235a;margin-bottom:4px">ABOUT</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px" id="preview-summary">${summary}</div>
+                <div style="font-size:10px;font-weight:bold;color:#4a235a;margin-bottom:4px">EXPERIENCE</div>
+                <div style="font-size:9px;color:#444;line-height:1.6;margin-bottom:10px">Job Title<br><span style="color:#999">Company | Duration</span></div>
+                <div style="font-size:10px;font-weight:bold;color:#4a235a;margin-bottom:4px">EDUCATION</div>
+                <div style="font-size:9px;color:#444">Degree &nbsp;|&nbsp; Institution &nbsp;|&nbsp; Year</div>
+              </div>
+            </div>`
+        };
+
+        p.innerHTML = templates[tid] || templates[1];
+      }
+
+      // ============ PREVIEW CUSTOMIZE ============
+      function toggleCustomize() {
+        const s = document.getElementById("customize-section"); s.classList.toggle("show");
+        document.querySelector(".customize-toggle").textContent = s.classList.contains("show") ? "🎨 Customize CV (Tap to Close)" : "🎨 Customize CV (Tap to Open)";
+      }
+      function updatePreviewStyle() {
+        const p = document.getElementById("cv-preview");
+        p.style.fontFamily = document.getElementById("font-select").value;
+        p.style.color = document.getElementById("text-color").value;
+        p.style.background = document.getElementById("bg-color").value;
+      }
+      let uploadedPhoto = null;
+      function handlePhotoUpload(ev) {
+        const f = ev.target.files[0];
+        if (f) { const r = new FileReader(); r.onload = (e) => { uploadedPhoto = e.target.result; alert("Photo uploaded!"); }; r.readAsDataURL(f); }
+      }
+      // ============ COLLECT CV DATA FROM BUILDER ============
+      function collectCVData() {
+        const name    = document.getElementById("input-name")?.value || "Your Name";
+        const title   = document.getElementById("input-title")?.value || "Your Title";
+        const email   = document.getElementById("input-email")?.value || "";
+        const phone   = document.getElementById("input-phone")?.value || "";
+        const location = document.getElementById("input-location")?.value || "";
+        const summary = document.querySelector("#step-5 textarea")?.value || document.getElementById("preview-summary")?.textContent || "";
+
+        // Education entries
+        const eduItems = [];
+        document.querySelectorAll(".edu-item").forEach(el => {
+          const inputs = el.querySelectorAll("input");
+          if (inputs.length >= 2) eduItems.push({ degree: inputs[0]?.value || "", school: inputs[1]?.value || "", year: inputs[2]?.value || "" });
+        });
+
+        // Experience entries
+        const expItems = [];
+        document.querySelectorAll(".exp-item").forEach(el => {
+          const inputs = el.querySelectorAll("input");
+          const textarea = el.querySelector("textarea");
+          if (inputs.length >= 2) expItems.push({ title: inputs[0]?.value || "", company: inputs[1]?.value || "", duration: inputs[2]?.value || "", desc: textarea?.value || "" });
+        });
+
+        // Skills
+        const skillsRaw = document.querySelector("#step-4 input, #step-4 textarea")?.value || "";
+        const skills = skillsRaw.split(/[,\n]/).map(s => s.trim()).filter(Boolean);
+
+        return { name, title, email, phone, location, summary, education: eduItems, experience: expItems, skills };
+      }
+
+      // ============ PDF DOWNLOAD ============
+      async function downloadPDF(data) {
+        if (typeof window.jspdf === "undefined") {
+          alert("PDF library loading... please try again in a moment.");
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        const pageW = 210;
+        const margin = 18;
+        const contentW = pageW - margin * 2;
+        let y = 0;
+
+        function checkPage(needed = 10) {
+          if (y + needed > 270) { doc.addPage(); y = 20; }
+        }
+
+        // Header block
+        doc.setFillColor(31, 78, 121);
+        doc.rect(0, 0, pageW, 38, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(20);
+        doc.text(data.name.toUpperCase(), pageW / 2, 13, { align: "center" });
+        doc.setFontSize(10);
+        doc.setFont("helvetica", "italic");
+        doc.text(data.title, pageW / 2, 20, { align: "center" });
+        doc.setFontSize(8);
+        doc.setFont("helvetica", "normal");
+        const contact = [data.phone, data.email, data.location].filter(Boolean).join("   |   ");
+        doc.text(contact, pageW / 2, 27, { align: "center" });
+        y = 46;
+
+        function sectionTitle(text) {
+          checkPage(14);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.setTextColor(31, 78, 121);
+          doc.text(text, margin, y);
+          doc.setDrawColor(46, 117, 182);
+          doc.setLineWidth(0.5);
+          doc.line(margin, y + 1.5, margin + contentW, y + 1.5);
+          doc.setTextColor(30, 30, 30);
+          y += 7;
+        }
+
+        function bodyText(text, indent = 0) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.5);
+          doc.setTextColor(50, 50, 50);
+          const lines = doc.splitTextToSize(text, contentW - indent);
+          lines.forEach(line => {
+            checkPage(5);
+            doc.text(line, margin + indent, y);
+            y += 4.5;
+          });
+        }
+
+        // Summary
+        if (data.summary) {
+          sectionTitle("PROFESSIONAL SUMMARY");
+          bodyText(data.summary);
+          y += 3;
+        }
+
+        // Experience
+        if (data.experience.length > 0) {
+          sectionTitle("EXPERIENCE");
+          data.experience.forEach(exp => {
+            checkPage(12);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.setTextColor(30, 30, 30);
+            doc.text(exp.title || "Job Title", margin, y);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            doc.setTextColor(100, 100, 100);
+            doc.text((exp.company || "") + (exp.duration ? "  |  " + exp.duration : ""), margin, y + 4.5);
+            y += 9;
+            if (exp.desc) bodyText(exp.desc, 3);
+            y += 2;
+          });
+        }
+
+        // Education
+        if (data.education.length > 0) {
+          sectionTitle("EDUCATION");
+          data.education.forEach(edu => {
+            checkPage(10);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.setTextColor(30, 30, 30);
+            doc.text(edu.degree || "Degree", margin, y);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8);
+            doc.setTextColor(100, 100, 100);
+            doc.text((edu.school || "") + (edu.year ? "  |  " + edu.year : ""), margin, y + 4.5);
+            y += 10;
+          });
+        }
+
+        // Skills
+        if (data.skills.length > 0) {
+          sectionTitle("SKILLS");
+          bodyText(data.skills.join("   •   "));
+        }
+
+        doc.save(`${data.name.replace(/\s+/g, "_")}_CV.pdf`);
+      }
+
+      // ============ DOCX DOWNLOAD ============
+      async function downloadDOCX(data) {
+        // Build plain-text DOCX-like RTF using Blob (no external lib needed)
+        // We use a simple HTML → Blob approach that Word can open
+        const html = `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                xmlns:w='urn:schemas-microsoft-com:office:word'
+                xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset='utf-8'>
+          <style>
+            body { font-family: Arial, sans-serif; font-size: 11pt; margin: 2cm; color: #1a1a1a; }
+            .header { background: #1F4E79; color: white; padding: 20px; text-align: center; margin: -2cm -2cm 20px -2cm; }
+            .header h1 { font-size: 20pt; margin: 0 0 4px; letter-spacing: 1px; }
+            .header .subtitle { font-size: 11pt; color: #BDD7EE; font-style: italic; }
+            .header .contact { font-size: 9pt; color: #BDD7EE; margin-top: 6px; }
+            .section-title { font-size: 10pt; font-weight: bold; color: #1F4E79; text-transform: uppercase;
+                             border-bottom: 1pt solid #2E75B6; padding-bottom: 2pt; margin: 14pt 0 6pt; }
+            .job-title { font-weight: bold; font-size: 10pt; margin-bottom: 1pt; }
+            .job-sub { color: #666; font-size: 9pt; margin-bottom: 3pt; }
+            .job-desc { font-size: 9pt; color: #333; margin-left: 8pt; }
+            .summary { font-size: 10pt; color: #333; line-height: 1.5; }
+            .skills { font-size: 10pt; color: #333; }
+          </style></head><body>
+          <div class="header">
+            <h1>${data.name.toUpperCase()}</h1>
+            <div class="subtitle">${data.title}</div>
+            <div class="contact">${[data.phone, data.email, data.location].filter(Boolean).join("   |   ")}</div>
+          </div>
+          ${data.summary ? `<div class="section-title">Professional Summary</div><div class="summary">${data.summary}</div>` : ""}
+          ${data.experience.length > 0 ? `
+            <div class="section-title">Experience</div>
+            ${data.experience.map(e => `
+              <div class="job-title">${e.title}</div>
+              <div class="job-sub">${e.company}${e.duration ? " | " + e.duration : ""}</div>
+              ${e.desc ? `<div class="job-desc">${e.desc}</div>` : ""}
+            `).join("<br>")}` : ""}
+          ${data.education.length > 0 ? `
+            <div class="section-title">Education</div>
+            ${data.education.map(e => `
+              <div class="job-title">${e.degree}</div>
+              <div class="job-sub">${e.school}${e.year ? " | " + e.year : ""}</div>
+            `).join("")}` : ""}
+          ${data.skills.length > 0 ? `
+            <div class="section-title">Skills</div>
+            <div class="skills">${data.skills.join("   •   ")}</div>` : ""}
+          </body></html>`;
+
+        const blob = new Blob(["\ufeff", html], { type: "application/msword" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${data.name.replace(/\s+/g, "_")}_CV.docx`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      // ============ MAIN DOWNLOAD HANDLER ============
+      async function downloadCV(fmt) {
+        if (!currentUser) { alert("Please log in first"); return; }
+        const lim = CV_LIMITS[currentUser.plan] || 1;
+        if ((currentUser.cvsGenerated || currentUser.cvCount || 0) >= lim) {
+          alert(`You have reached your CV limit (${lim}). Upgrade to create more!`);
+          navigate("premium"); return;
+        }
+
+        const data = collectCVData();
+        if (!data.name || data.name === "Your Name") {
+          alert("Please fill in your details in the CV Builder first.");
+          navigate("builder"); return;
+        }
+
+        try {
+          if (fmt === "pdf") {
+            await downloadPDF(data);
+          } else {
+            await downloadDOCX(data);
+          }
+
+          // Update CV count
+          currentUser.cvsGenerated = (currentUser.cvsGenerated || currentUser.cvCount || 0) + 1;
+          setCurrentUser(currentUser);
+          updateUserInfo();
+
+        } catch (err) {
+          console.error("Download error:", err);
+          alert("Download failed: " + err.message);
+        }
+      }
+
+      // ============ AI OPTIMIZER (Powered by Claude) ============
+      async function runAIOptimization() {
+        const jd = document.getElementById("ai-job-desc").value.trim();
+        const cs = document.getElementById("ai-current-summary").value.trim();
+        if (!jd) { alert("Please paste a job description first"); return; }
+
+        const st  = document.getElementById("ai-status");
+        const rs  = document.getElementById("ai-result");
+        const ot  = document.getElementById("ai-output");
+
+        ot.classList.remove("hidden");
+        rs.classList.add("hidden");
+        st.style.display = "block";
+        st.style.color = "#555";
+        st.textContent = "🤖 Claude is analysing the job description...";
+
+        // Gather current CV data for context
+        const cvData = collectCVData();
+
+        const prompt = `You are an expert CV writer and ATS (Applicant Tracking System) specialist helping South African job seekers.
+
+Analyse this job description and the candidate's CV details, then return a JSON response only (no markdown, no extra text).
+
+JOB DESCRIPTION:
+${jd}
+
+CANDIDATE DETAILS:
+Name: ${cvData.name}
+Current Title: ${cvData.title}
+Current Summary: ${cs || cvData.summary || "Not provided"}
+Skills: ${cvData.skills.join(", ") || "Not provided"}
+Experience: ${cvData.experience.map(e => e.title + " at " + e.company).join("; ") || "Not provided"}
+
+Return ONLY this JSON structure:
+{
+  "optimizedSummary": "A 3-4 sentence ATS-optimised professional summary that matches the job description using exact keywords from the JD. Make it specific, impactful and South African context appropriate.",
+  "atsScore": 78,
+  "atsScoreExplanation": "Brief explanation of the score",
+  "missingKeywords": ["keyword1", "keyword2", "keyword3"],
+  "matchedKeywords": ["keyword1", "keyword2"],
+  "improvements": [
+    "Specific improvement suggestion 1",
+    "Specific improvement suggestion 2",
+    "Specific improvement suggestion 3"
+  ],
+  "skillsToAdd": ["skill1", "skill2"]
+}`;
+
+        try {
+          if (!OPENAI_API_KEY || OPENAI_API_KEY === "") {
+            throw new Error("OpenAI API key not configured. Open the file in a text editor and add your key to: const OPENAI_API_KEY = \"sk-...\"");
+          }
+
+          const response = await fetch(OPENAI_API_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${OPENAI_API_KEY}`
+            },
+            body: JSON.stringify({
+              model: "gpt-3.5-turbo",
+              max_tokens: 1000,
+              temperature: 0.7,
+              messages: [
+                {
+                  role: "system",
+                  content: "You are an expert CV writer and ATS optimization specialist for South African job seekers. Always respond with valid JSON only, no markdown, no extra text."
+                },
+                {
+                  role: "user",
+                  content: prompt
+                }
+              ]
+            })
+          });
+
+          if (!response.ok) {
+            const er = await response.json().catch(() => ({}));
+            throw new Error(`API Error ${response.status}: ${er.error?.message || "Unknown error"}`);
+          }
+
+          const data = await response.json();
+          const raw = data.choices?.[0]?.message?.content || "";
+
+          let aiD;
+          try {
+            const match = raw.match(/\{[\s\S]*\}/);
+            aiD = match ? JSON.parse(match[0]) : null;
+          } catch(e) { aiD = null; }
+
+          if (!aiD) throw new Error("Could not parse AI response. Please try again.");
+
+          // Populate results
+          document.getElementById("ai-optimized-text").value = aiD.optimizedSummary || "";
+
+          // ATS Score with colour
+          const score = aiD.atsScore || 75;
+          const scoreEl = document.getElementById("ai-ats-score");
+          scoreEl.textContent = score + "%";
+          scoreEl.style.color = score >= 80 ? "#27ae60" : score >= 60 ? "#f39c12" : "#e74c3c";
+
+          // Matched keywords (green)
+          const kc = document.getElementById("ai-keywords");
+          const matchedHtml = (aiD.matchedKeywords || []).map(k =>
+            `<span style="background:#d5f5e3;color:#1e8449;padding:2px 8px;border-radius:12px;font-size:9px;margin:2px;display:inline-block">✓ ${k}</span>`
+          ).join("");
+
+          // Missing keywords (red)
+          const missingHtml = (aiD.missingKeywords || []).map(k =>
+            `<span style="background:#fde8e8;color:#c0392b;padding:2px 8px;border-radius:12px;font-size:9px;margin:2px;display:inline-block">✗ ${k}</span>`
+          ).join("");
+
+          kc.innerHTML = `
+            <div style="margin-bottom:6px"><b style="font-size:10px;color:#1e8449">Matched Keywords:</b><br>${matchedHtml || '<span style="color:#999;font-size:9px">None found</span>'}</div>
+            <div><b style="font-size:10px;color:#c0392b">Missing Keywords to Add:</b><br>${missingHtml || '<span style="color:#999;font-size:9px">None — great match!</span>'}</div>
+          `;
+
+          // Improvements list
+          const impEl = document.getElementById("ai-improvements");
+          if (impEl) {
+            impEl.innerHTML = "";
+            (aiD.improvements || []).forEach(tip => {
+              const li = document.createElement("div");
+              li.style.cssText = "font-size:9px;color:#444;padding:5px 0 5px 12px;border-left:2px solid #3498db;margin-bottom:5px";
+              li.textContent = "💡 " + tip;
+              impEl.appendChild(li);
+            });
+          }
+
+          // Skills to add
+          const sklEl = document.getElementById("ai-skills-to-add");
+          if (sklEl && aiD.skillsToAdd?.length) {
+            sklEl.innerHTML = `<b style="font-size:10px;color:#555">Suggested Skills to Add:</b><br>` +
+              aiD.skillsToAdd.map(s =>
+                `<span style="background:#ebf5fb;color:#2980b9;padding:2px 8px;border-radius:12px;font-size:9px;margin:2px;display:inline-block">+ ${s}</span>`
+              ).join("");
+          }
+
+          st.style.display = "none";
+          rs.classList.remove("hidden");
+
+        } catch (err) {
+          console.error("AI Optimization Error:", err);
+          st.textContent = "❌ Error: " + err.message;
+          st.style.color = "#dc3545";
+        }
+      }
+
+      function extractKeywords(txt) {
+        const ck = ["Leadership","Strategy","Analysis","Communication","Growth","Management","Collaboration","Innovation","Planning","Execution","Results","Professional","Expertise","Experience","Skills","Development","Project","Team","Digital","Data"];
+        return ck.filter(k => txt.toLowerCase().includes(k.toLowerCase())).slice(0, 6);
+      }
+
+      function clearAI() {
+        document.getElementById("ai-job-desc").value = "";
+        document.getElementById("ai-current-summary").value = "";
+        document.getElementById("ai-output").classList.add("hidden");
+        document.getElementById("ai-optimized-text").value = "";
+        document.getElementById("ai-keywords").innerHTML = "";
+        document.getElementById("ai-ats-score").textContent = "--";
+        const impEl = document.getElementById("ai-improvements");
+        if (impEl) impEl.innerHTML = "";
+        const sklEl = document.getElementById("ai-skills-to-add");
+        if (sklEl) sklEl.innerHTML = "";
+      }
+
+      function editAISummary() { document.getElementById("ai-optimized-text").focus(); }
+
+      function applyAISummary() {
+        const opt = document.getElementById("ai-optimized-text").value;
+        const summaryField = document.querySelector("#step-5 textarea");
+        if (summaryField) summaryField.value = opt;
+        updatePreviewLive();
+        alert("✅ Optimised summary applied to your CV!");
+        navigate("builder");
+        goToStep(5);
+      }
+
+      function upgradePlan(pl) {
+        alert(`🔄 Redirecting to payment for ${pl.toUpperCase()} plan...\n\n(Connect your payment gateway here)`);
+      }
+
+      // ============ INIT ============
+      document.addEventListener("DOMContentLoaded", () => {
+        // Don't auto-login from localStorage — Firebase onAuthStateChanged handles this
+        document.getElementById("auth-section").classList.remove("hidden");
+        document.getElementById("app").style.display = "none";
+        renderTemplates();
+        ["input-name","input-title","input-email","input-phone","input-location"].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener("input", updatePreviewLive); });
+      });
+    </script>
+    
+ <script type="module">
+/* ================= FIREBASE IMPORTS ================= */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
+  signInWithPopup,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signOut,
+  sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-storage.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  query,
+  where,
+  getDocs,
+  getDoc,
+  setDoc,
+  serverTimestamp,
+  orderBy,
+  deleteDoc,
+  doc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+/* ================= FIREBASE CONFIG ================= */
+const firebaseConfig = {
+  apiKey: "AIzaSyBDVBeV3p8NA5ILPv5-apeeRbF8e2UVq8Y",
+  authDomain: "altacv-2457c.firebaseapp.com",
+  projectId: "altacv-2457c",
+  storageBucket: "altacv-2457c.appspot.com",
+  messagingSenderId: "876094130348",
+  appId: "1:876094130348:web:8d0a6749bae18d1926f709",
+};
+
+/* ================= INIT ================= */
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+const storage = getStorage(app);
+const db = getFirestore(app);
+
+/* ================= UI CONTROL ================= */
+function showApp() {
+  document.getElementById("auth-section").style.display = "none";
+  document.getElementById("logout-message").style.display = "none";
+  document.getElementById("app").style.display = "block";
+}
+
+window.showApp = showApp;
+
+window.showAuth = function () {
+  document.getElementById("logout-message").style.display = "none";
+  document.getElementById("auth-section").style.display = "block";
+  document.getElementById("app").style.display = "none";
+};
+
+/* ================= GOOGLE LOGIN ================= */
+window.googleLogin = async function () {
+  try {
+    const result = await signInWithPopup(auth, provider);
+    const user = result.user;
+
+    // Check if Firestore profile already exists
+    const userDocRef = doc(db, "users", user.uid);
+    const userDocSnap = await getDoc(userDocRef);
+
+    // If new Google user — create their profile
+    if (!userDocSnap.exists()) {
+      await setDoc(userDocRef, {
+        email: user.email,
+        displayName: user.displayName || "",
+        plan: "free",
+        cvsGenerated: 0,
+        cvsAllowed: 1,
+        createdAt: serverTimestamp(),
+        emailVerified: true
+      });
+    }
+
+    console.log("Google login:", user.email);
+    showApp();
+  } catch (error) {
+    console.error("Google login error:", error.message);
+    alert("❌ Google sign-in failed: " + error.message);
+  }
+};
+
+/* ================= EMAIL LOGIN ================= */
+window.handleLogin = function () {
+  const email = document.getElementById("login-email").value;
+  const password = document.getElementById("login-password").value;
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      const user = userCredential.user;
+
+      user.reload().then(() => {
+        if (user.emailVerified) {
+          showApp();
+        } else {
+          alert("Please verify your email first.");
+          signOut(auth);
+          showAuth();
+        }
+      });
+    })
+    .catch((error) => alert(error.message));
+};
+
+/* ================= SIGN UP ================= */
+window.signUp = async function () {
+  const name     = document.getElementById("signup-name").value.trim();
+  const email    = document.getElementById("signup-email").value.trim();
+  const password = document.getElementById("signup-password").value;
+  const confirm  = document.getElementById("signup-confirm").value;
+
+  if (!email || !password) return alert("Please enter your email and password.");
+  if (password !== confirm) return alert("❌ Passwords do not match. Please try again.");
+  if (password.length < 6) return alert("❌ Password must be at least 6 characters.");
+
+  try {
+    // 1. Create the auth user
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    // 2. Send verification email
+    await sendEmailVerification(user);
+
+    // 3. Create Firestore profile (allowed before email verification)
+    await setDoc(doc(db, "users", user.uid), {
+      email: user.email,
+      displayName: name || "",
+      plan: "free",
+      cvsGenerated: 0,
+      cvsAllowed: 1,
+      createdAt: serverTimestamp(),
+      emailVerified: false
+    });
+
+    // 4. Sign out — user must verify email before logging in
+    await signOut(auth);
+
+    alert("✅ Account created! Please check " + email + " for a verification link, then log in.");
+    toggleAuth("login");
+
+  } catch (error) {
+    console.error("Signup error:", error.message);
+    if (error.code === "auth/email-already-in-use") {
+      alert("❌ This email is already registered. Please log in instead.");
+      toggleAuth("login");
+    } else if (error.code === "auth/invalid-email") {
+      alert("❌ Invalid email address. Please check and try again.");
+    } else {
+      alert("❌ Signup failed: " + error.message);
+    }
+  }
+};
+
+/* ================= PASSWORD RESET ================= */
+window.sendPasswordReset = function () {
+  const email = document.getElementById("reset-email").value;
+  if (!email) return alert("Enter email");
+
+  sendPasswordResetEmail(auth, email)
+    .then(() => alert("Reset email sent"))
+    .catch((error) => alert(error.message));
+};
+
+/* ================= UPLOAD FILE ================= */
+window.handleFileUpload = async function (event, type) {
+  const file = event.target.files[0];
+  const user = auth.currentUser;
+
+  if (!file || !user) return alert("Login required");
+
+  const filePath = `uploads/${type}/${user.uid}/${Date.now()}_${file.name}`;
+  const fileRef = ref(storage, filePath);
+
+  try {
+    await uploadBytes(fileRef, file);
+    const url = await getDownloadURL(fileRef);
+
+    await addDoc(collection(db, "files"), {
+      uid: user.uid,
+      name: file.name,
+      url,
+      type,
+      path: filePath,
+      createdAt: new Date()
+    });
+
+    alert("Upload successful!");
+    window.loadUserFiles(type);
+
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
+  }
+};
+
+/* ================= LOAD FILES ================= */
+window.loadUserFiles = async function (type) {
+  const user = auth.currentUser;
+  const container = document.getElementById(type === "pdf" ? "pdf-list" : "docx-list");
+
+  if (!user || !container) return;
+
+  container.innerHTML = "Loading...";
+
+  const q = query(
+    collection(db, "files"),
+    where("uid", "==", user.uid),
+    where("type", "==", type),
+    orderBy("createdAt", "desc")
+  );
+
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) {
+    container.innerHTML = "No files yet";
+    return;
+  }
+
+  let html = "";
+
+  snapshot.forEach((docSnap) => {
+    const file = docSnap.data();
+
+    html += `
+      <div class="card">
+        <p>${type === "pdf" ? "📄" : "📝"} ${file.name}</p>
+        <a href="${file.url}" target="_blank">Open</a>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+};
+
+/* ================= DELETE FILE ================= */
+window.deleteFile = async function (docId, path) {
+  if (!confirm("Delete file?")) return;
+
+  await deleteObject(ref(storage, path));
+  await deleteDoc(doc(db, "files", docId));
+
+  alert("Deleted");
+};
+
+/* ================= LOGOUT ================= */
+window.logout = function () {
+  signOut(auth).then(() => {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("auth-section").style.display = "none";
+    document.getElementById("logout-message").style.display = "block";
+  });
+};
+
+/* ================= AUTH STATE GATE ================= */
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    // Not logged in — show login screen
+    showAuth();
+    return;
+  }
+
+  // Force refresh the token to get latest emailVerified status
+  await user.reload();
+
+  if (!user.emailVerified) {
+    // Logged in but NOT verified — kick them out and show message
+    await signOut(auth);
+    document.getElementById("auth-section").style.display = "block";
+    document.getElementById("app").style.display = "none";
+    document.getElementById("logout-message").style.display = "none";
+    alert("⚠️ Please verify your email before logging in.\n\nCheck your inbox (and spam folder) for a verification link from AltaCV.");
+    return;
+  }
+
+  // Verified — allow access
+  showApp();
+});
+
+console.log("Firebase ready");
+</script>
+  </body>
+</html>
+
+
